@@ -1,1 +1,50 @@
-[]
+[
+  {
+    "id": "expense-tracker",
+    "title": "Expense Tracker",
+    "category": "Web App",
+    "group": "Personal Tool",
+    "description": "app to track my personal finance",
+    "imageUrl": "/auto/expense-tracker.png",
+    "imageAlt": "Expense Tracker — app to track my personal finance",
+    "featured": false,
+    "href": "https://expense.kshitijstudio.com",
+    "year": 2026,
+    "status": "live",
+    "tags": [
+      "TypeScript"
+    ]
+  },
+  {
+    "id": "pasal-karobar",
+    "title": "Pasal Karobar",
+    "category": "Web App",
+    "group": "Personal Tool",
+    "description": "Pasal Karobar — tablet-first business ledger.",
+    "imageUrl": "/auto/pasal-karobar.png",
+    "imageAlt": "Pasal Karobar — Pasal Karobar — tablet-first business ledger",
+    "featured": false,
+    "href": "https://pasal-karobar.vercel.app",
+    "year": 2026,
+    "status": "live",
+    "tags": [
+      "TypeScript"
+    ]
+  },
+  {
+    "id": "save-the-date",
+    "title": "Save The Date",
+    "category": "Web App",
+    "group": "Personal Tool",
+    "description": "Save The Date, live at save-the-date-rust.vercel.app.",
+    "imageUrl": "/auto/save-the-date.png",
+    "imageAlt": "Save The Date — Save The Date, live at save-the-date-rust",
+    "featured": false,
+    "href": "https://save-the-date-rust.vercel.app",
+    "year": 2026,
+    "status": "live",
+    "tags": [
+      "JavaScript"
+    ]
+  }
+]
