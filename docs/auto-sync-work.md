@@ -8,6 +8,14 @@ The **Sync deployed projects** workflow (`.github/workflows/sync-projects.yml`) 
 
 Hand-written entries in `src/data/projects.ts` always win. If an auto-found project has the same id or domain as one of them, the auto version is dropped. New auto projects appear above the curated list, newest first.
 
+## Pinned repos and other owners (`portfolio.config.json`)
+
+`portfolio.config.json` in this repo sets which GitHub accounts are scanned (`owners`: currently `kshitijpoudyal` and `yalaitsolutions`). It also lists **pinned** repos that always appear, whether or not the sync can see their deployments. Each pinned entry can set any card field (`title`, `group`, `category`, `description`, `tags`, `href`, `image`, `featured`, `year`). Those fields win over the project's own `portfolio.json`.
+
+Pinned repos are built for private and organization repos. Without a `PORTFOLIO_TOKEN` the sync can't read them, so it keeps their last good card, or builds the card from the config. They never disappear just because a token is missing. Put pinned thumbnails in `public/auto/` and point `image` at them.
+
+To add another private or client project, add a line under `repos`.
+
 ## Controlling what shows up (in each project repo)
 
 | Want to… | Do this |
@@ -35,7 +43,7 @@ For full control, add a `portfolio.json` at the project's repo root. Every field
 }
 ```
 
-**Thumbnails:** the card uses `image` from `portfolio.json` if you set one, otherwise the site's `og:image`. If neither exists, the workflow takes a 1280×720 screenshot of the live site once and saves it to `public/auto/<id>.png`. To refresh a screenshot, delete that file.
+**Thumbnails:** the card uses `image` from `portfolio.json` if you set one, otherwise the site's `og:image`. If neither exists, the workflow takes a 1280×720 screenshot of the live site once and saves it to `public/auto/<id>.jpg`. To refresh a screenshot, delete that file.
 
 ## Optional setup
 

@@ -8,6 +8,10 @@
  * src/data/projects.generated.json. The site merges that file with the
  * hand-written entries in src/data/projects.ts.
  *
+ * portfolio.config.json (in this repo) lists the GitHub owners to scan and
+ * "pinned" repos that are always listed, with any card fields to override.
+ * Pinned repos keep their last card if the repo or site can't be read.
+ *
  * Per-repo controls:
  *   - topic `hide-from-portfolio`  → never listed
  *   - topic `portfolio`            → listed even without a Production deployment
@@ -32,6 +36,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const OUT_JSON = path.join(ROOT, 'src/data/projects.generated.json')
 const MANUAL_TS = path.join(ROOT, 'src/data/projects.ts')
 const THUMB_DIR = path.join(ROOT, 'public/auto')
+const CONFIG_FILE = path.join(ROOT, 'portfolio.config.json')
 
 const OWNER = process.env.PORTFOLIO_OWNER || 'kshitijpoudyal'
 const PAT = process.env.PORTFOLIO_TOKEN || ''
@@ -63,16 +68,40 @@ async function gh(urlPath, { allow404 = false } = {}) {
   return res.json()
 }
 
-async function listRepos() {
+async function listRepos(owners) {
+  const wanted = new Set(owners.map((o) => o.toLowerCase()))
   const repos = []
-  for (let page = 1; page < 20; page++) {
-    const batch = PAT
-      ? await gh(`/user/repos?affiliation=owner&visibility=all&per_page=100&page=${page}`)
-      : await gh(`/users/${OWNER}/repos?type=owner&per_page=100&page=${page}`)
-    repos.push(...batch)
-    if (batch.length < 100) break
+  const pages = async (base) => {
+    for (let page = 1; page < 20; page++) {
+      const batch = await gh(`${base}${base.includes('?') ? '&' : '?'}per_page=100&page=${page}`, { allow404: true })
+      if (!batch) return
+      repos.push(...batch)
+      if (batch.length < 100) return
+    }
   }
-  return repos.filter((r) => r.owner.login.toLowerCase() === OWNER.toLowerCase())
+  if (PAT) {
+    // Everything the token can see: your repos plus orgs you belong to
+    await pages('/user/repos?affiliation=owner,organization_member&visibility=all')
+  } else {
+    // Public repos only (works for both users and organizations)
+    for (const owner of owners) await pages(`/users/${owner}/repos?type=owner`)
+  }
+  const seen = new Set()
+  return repos.filter((r) => {
+    if (!wanted.has(r.owner.login.toLowerCase()) || seen.has(r.full_name)) return false
+    seen.add(r.full_name)
+    return true
+  })
+}
+
+async function loadConfig() {
+  try {
+    const cfg = JSON.parse(await readFile(CONFIG_FILE, 'utf8'))
+    return { owners: cfg.owners?.length ? cfg.owners : [OWNER], repos: cfg.repos || {} }
+  } catch (e) {
+    if (e.code !== 'ENOENT') throw new Error(`portfolio.config.json: ${e.message}`)
+    return { owners: [OWNER], repos: {} }
+  }
 }
 
 /** Latest successful Production deployment → { url, createdAt } or null */
@@ -141,7 +170,7 @@ async function screenshot(url, file) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 720 } })
     await page.goto(url, { waitUntil: 'networkidle', timeout: 30000 })
     await page.waitForTimeout(1500)
-    await page.screenshot({ path: file, type: 'png' })
+    await page.screenshot({ path: file, type: 'jpeg', quality: 80 })
     return true
   } catch (e) {
     console.warn(`  ! screenshot failed for ${url}: ${e.message}`)
@@ -151,6 +180,7 @@ async function screenshot(url, file) {
   }
 }
 
+let MANUAL = { ids: new Set(), hosts: new Set() }
 const exists = (p) => access(p).then(() => true, () => false)
 
 // ── Mapping ───────────────────────────────────────────────────────────────────
@@ -194,6 +224,8 @@ async function buildEntry(repo, deployment, manifest) {
   }
 
   const id = manifest.id || repo.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+  // Already on the site by hand: stop here, before any screenshot is taken
+  if (MANUAL.ids.has(id) || MANUAL.hosts.has(hostOf(href))) return { duplicate: true }
   const title = manifest.title || humanize(repo.name)
   const description =
     manifest.description || repo.description || meta(page.html, 'og:description') ||
@@ -211,15 +243,19 @@ async function buildEntry(repo, deployment, manifest) {
 
   // Image: manifest → existing auto thumbnail → og:image → screenshot → placeholder
   let imageUrl = manifest.image || null
-  const thumbFile = path.join(THUMB_DIR, `${id}.png`)
-  if (!imageUrl && (await exists(thumbFile))) imageUrl = `/auto/${id}.png`
+  const thumbFile = path.join(THUMB_DIR, `${id}.jpg`)
+  if (!imageUrl) {
+    for (const ext of ['png', 'jpg', 'webp']) {
+      if (await exists(path.join(THUMB_DIR, `${id}.${ext}`))) { imageUrl = `/auto/${id}.${ext}`; break }
+    }
+  }
   if (!imageUrl) {
     const og = meta(page.html, 'og:image') || meta(page.html, 'twitter:image')
     if (og) imageUrl = new URL(og, page.finalUrl || href).toString()
   }
   if (!imageUrl && SCREENSHOTS && !DRY_RUN) {
     await mkdir(THUMB_DIR, { recursive: true })
-    if (await screenshot(href, thumbFile)) imageUrl = `/auto/${id}.png`
+    if (await screenshot(href, thumbFile)) imageUrl = `/auto/${id}.jpg`
   }
 
   return {
@@ -242,23 +278,77 @@ async function buildEntry(repo, deployment, manifest) {
 
 // ── Main ──────────────────────────────────────────────────────────────────────
 async function main() {
-  console.log(`Syncing deployed projects for ${OWNER}${PAT ? ' (incl. private repos)' : ' (public repos)'}`)
-  const { ids: manualIds, hosts: manualHosts } = await manualKeys()
-  const repos = (await listRepos()).filter((r) => !r.fork && !r.archived && !SKIP.has(r.name))
+  const config = await loadConfig()
+  console.log(`Syncing deployed projects for ${config.owners.join(', ')}${PAT ? ' (incl. private repos)' : ' (public repos)'}`)
+  MANUAL = await manualKeys()
+  const { ids: manualIds, hosts: manualHosts } = MANUAL
+  const previous = JSON.parse(await readFile(OUT_JSON, 'utf8').catch(() => '[]'))
+  const pinned = new Map(Object.entries(config.repos).map(([k, v]) => [k.toLowerCase(), v]))
+
+  const repos = (await listRepos(config.owners)).filter(
+    (r) => !r.fork && !r.archived && !SKIP.has(r.name),
+  )
+  // Pinned repos the listing missed (private without a token, or another owner)
+  for (const fullName of Object.keys(config.repos)) {
+    if (repos.some((r) => r.full_name.toLowerCase() === fullName.toLowerCase())) continue
+    const repo = await gh(`/repos/${fullName}`, { allow404: true }).catch(() => null)
+    repos.push(repo || { full_name: fullName, name: fullName.split('/')[1], topics: [], _unreadable: true })
+  }
 
   const entries = []
   for (const repo of repos) {
     const topics = repo.topics || []
-    if (topics.includes('hide-from-portfolio')) continue
+    const pin = pinned.get(repo.full_name.toLowerCase())
+    if (topics.includes('hide-from-portfolio') && !pin) continue
 
-    const deployment = await productionDeployment(repo)
-    if (!deployment && !topics.includes('portfolio')) continue
+    let deployment = null
+    if (!repo._unreadable) deployment = await productionDeployment(repo).catch(() => null)
+    if (!deployment && !pin && !topics.includes('portfolio')) continue
 
-    const manifest = await readManifest(repo)
-    if (manifest.hide) continue
+    const manifest = repo._unreadable ? {} : await readManifest(repo).catch(() => ({}))
+    // portfolio.config.json in this repo wins over the project's own portfolio.json
+    const merged = { ...manifest, ...(pin || {}) }
+    if (merged.hide) continue
 
-    console.log(`• ${repo.name}${deployment ? ' (deployed)' : ' (portfolio topic)'}`)
-    const entry = await buildEntry(repo, deployment, manifest)
+    const tag = pin ? 'pinned' : deployment ? 'deployed' : 'portfolio topic'
+    console.log(`• ${repo.full_name} (${tag})`)
+    let entry = repo._unreadable
+      ? null
+      : await buildEntry(repo, deployment, merged).catch((e) => {
+          console.warn(`  ! ${e.message}`)
+          return null
+        })
+    if (!entry && pin) {
+      // Can't read the repo or reach the site right now: keep the last good card
+      const id = merged.id || repo.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+      const prev = previous.find((p) => p.id === id)
+      // Card fields set in portfolio.config.json always apply, even over a saved card
+      const fromConfig = Object.fromEntries(
+        Object.entries({
+          title: merged.title, category: merged.category,
+          group: VALID_GROUPS.has(merged.group) ? merged.group : undefined,
+          description: merged.description, imageUrl: merged.image, imageAlt: merged.imageAlt,
+          featured: merged.featured, href: merged.href, year: merged.year,
+          status: merged.status, tags: merged.tags,
+        }).filter(([, v]) => v !== undefined),
+      )
+      if (prev) {
+        console.log(`  - not reachable, keeping the previous card`)
+        entry = { ...prev, ...fromConfig, _sortKey: repo.pushed_at || '' }
+      } else if (merged.title && merged.href && merged.description) {
+        console.log(`  - not reachable, building the card from portfolio.config.json`)
+        entry = {
+          id, category: 'Web App', group: 'Personal Tool', imageUrl: null,
+          imageAlt: `${merged.title} — ${merged.description.split('.')[0]}`,
+          featured: false, year: new Date().getFullYear(), status: 'live', tags: [],
+          ...fromConfig, _sortKey: '',
+        }
+      }
+    }
+    if (entry?.duplicate) {
+      console.log(`  - already listed by hand in projects.ts, skipping`)
+      continue
+    }
     if (!entry) continue
     if (manualIds.has(entry.id) || manualHosts.has(hostOf(entry.href))) {
       console.log(`  - already listed by hand in projects.ts, skipping`)
