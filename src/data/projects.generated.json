@@ -1,5 +1,97 @@
 [
   {
+    "id": "job-board",
+    "title": "Job Board",
+    "category": "AI Tool",
+    "group": "Public Product",
+    "description": "Finds openings across LinkedIn and company job boards, scores each one against your resume with Claude, and writes a tailored resume and cover letter in one click.",
+    "imageUrl": "/auto/job-board.jpg",
+    "imageAlt": "Job Board — Finds openings across LinkedIn and company job boards, scores each one against your resume with Claude, and writes a tailored resume and cover letter in one click",
+    "featured": false,
+    "href": "https://job.kshitijstudio.com",
+    "year": 2026,
+    "status": "live",
+    "tags": [
+      "Claude API",
+      "Firebase",
+      "Firecrawl"
+    ]
+  },
+  {
+    "id": "princess-nature",
+    "title": "Princess Nature",
+    "category": "Kids Game",
+    "group": "Public Product",
+    "description": "A gentle platform adventure for 5–7-year-olds across nine levels, with Nepali alphabet letters to collect and no enemies or game over.",
+    "imageUrl": "/auto/princess-nature.jpg",
+    "imageAlt": "Princess Nature — A gentle platform adventure for 5–7-year-olds across nine levels, with Nepali alphabet letters to collect and no enemies or game over",
+    "featured": false,
+    "href": "https://games.kshitijstudio.com",
+    "year": 2026,
+    "status": "live",
+    "tags": [
+      "JavaScript",
+      "HTML5 Canvas",
+      "Web Audio"
+    ]
+  },
+  {
+    "id": "expense-tracker",
+    "title": "Kay Money",
+    "category": "Fintech",
+    "group": "Personal Tool",
+    "description": "A personal finance app that pulls in bank transactions through Plaid and sorts them into spending, recurring bills, budgets and net worth.",
+    "imageUrl": "/auto/expense-tracker.jpg",
+    "imageAlt": "Kay Money — A personal finance app that pulls in bank transactions through Plaid and sorts them into spending, recurring bills, budgets and net worth",
+    "featured": false,
+    "href": "https://expense.kshitijstudio.com",
+    "year": 2026,
+    "status": "live",
+    "tags": [
+      "React Native",
+      "Expo",
+      "Supabase",
+      "Plaid"
+    ]
+  },
+  {
+    "id": "pasal-karobar",
+    "title": "Pasal Karobar",
+    "category": "Small Business",
+    "group": "Public Product",
+    "description": "A tablet-first app for small cash-based shops in Nepal to record each day's income and expenses in seconds, with staff logins and customer history.",
+    "imageUrl": "/auto/pasal-karobar.jpg",
+    "imageAlt": "Pasal Karobar — A tablet-first app for small cash-based shops in Nepal to record each day's income and expenses in seconds, with staff logins and customer history",
+    "featured": false,
+    "href": "https://pasal-karobar.vercel.app",
+    "year": 2026,
+    "status": "live",
+    "tags": [
+      "Next.js",
+      "Supabase",
+      "Tailwind CSS",
+      "PWA"
+    ]
+  },
+  {
+    "id": "save-the-date",
+    "title": "Save the Date",
+    "category": "Event Site",
+    "group": "Personal Tool",
+    "description": "A save-the-date site for my wedding, with a countdown, event and venue details, and a photo gallery.",
+    "imageUrl": "/auto/save-the-date.jpg",
+    "imageAlt": "Save the Date — A save-the-date site for my wedding, with a countdown, event and venue details, and a photo gallery",
+    "featured": false,
+    "href": "https://save-the-date-rust.vercel.app",
+    "year": 2026,
+    "status": "live",
+    "tags": [
+      "React",
+      "Tailwind CSS",
+      "Framer Motion"
+    ]
+  },
+  {
     "id": "everest-momo",
     "category": "Restaurant",
     "group": "Client Work",
@@ -19,43 +111,6 @@
     "href": "https://everest-momo-two.vercel.app"
   },
   {
-    "id": "expense-tracker",
-    "title": "Kay Money",
-    "category": "Fintech",
-    "group": "Personal Tool",
-    "description": "A personal finance app that pulls in bank transactions through Plaid and sorts them into spending, recurring bills, budgets and net worth.",
-    "imageUrl": "/auto/expense-tracker.jpg",
-    "imageAlt": "Expense Tracker — app to track my personal finance",
-    "featured": false,
-    "href": "https://expense.kshitijstudio.com",
-    "year": 2026,
-    "status": "live",
-    "tags": [
-      "React Native",
-      "Expo",
-      "Supabase",
-      "Plaid"
-    ]
-  },
-  {
-    "id": "job-board",
-    "category": "AI Tool",
-    "group": "Public Product",
-    "imageUrl": "/auto/job-board.jpg",
-    "imageAlt": "Job Board — Finds openings across LinkedIn and company job boards, scores each one against your resume with Claude, and writes a tailored resume and cover letter in one click",
-    "featured": false,
-    "year": 2026,
-    "status": "live",
-    "tags": [
-      "Claude API",
-      "Firebase",
-      "Firecrawl"
-    ],
-    "title": "Job Board",
-    "description": "Finds openings across LinkedIn and company job boards, scores each one against your resume with Claude, and writes a tailored resume and cover letter in one click.",
-    "href": "https://job.kshitijstudio.com"
-  },
-  {
     "id": "khelau",
     "category": "Games",
     "group": "Client Work",
@@ -73,60 +128,5 @@
     "title": "Khelau",
     "description": "A platform for traditional Nepali games such as Call Break, Marriage, Dhumbal, Ludo and Bagh Chal, played against bots or friends on the web, Android and iOS.",
     "href": "https://khelau.com"
-  },
-  {
-    "id": "pasal-karobar",
-    "title": "Pasal Karobar",
-    "category": "Small Business",
-    "group": "Public Product",
-    "description": "A tablet-first app for small cash-based shops in Nepal to record each day's income and expenses in seconds, with staff logins and customer history.",
-    "imageUrl": "/auto/pasal-karobar.jpg",
-    "imageAlt": "Pasal Karobar — Pasal Karobar — tablet-first business ledger",
-    "featured": false,
-    "href": "https://pasal-karobar.vercel.app",
-    "year": 2026,
-    "status": "live",
-    "tags": [
-      "Next.js",
-      "Supabase",
-      "Tailwind CSS",
-      "PWA"
-    ]
-  },
-  {
-    "id": "princess-nature",
-    "category": "Kids Game",
-    "group": "Public Product",
-    "imageUrl": "/auto/princess-nature.jpg",
-    "imageAlt": "Princess Nature — A gentle platform adventure for 5–7-year-olds across nine levels, with Nepali alphabet letters to collect and no enemies or game over",
-    "featured": false,
-    "year": 2026,
-    "status": "live",
-    "tags": [
-      "JavaScript",
-      "HTML5 Canvas",
-      "Web Audio"
-    ],
-    "title": "Princess Nature",
-    "description": "A gentle platform adventure for 5–7-year-olds across nine levels, with Nepali alphabet letters to collect and no enemies or game over.",
-    "href": "https://games.kshitijstudio.com"
-  },
-  {
-    "id": "save-the-date",
-    "title": "Save the Date",
-    "category": "Event Site",
-    "group": "Personal Tool",
-    "description": "A save-the-date site for my wedding, with a countdown, event and venue details, and a photo gallery.",
-    "imageUrl": "/auto/save-the-date.jpg",
-    "imageAlt": "Save The Date — Save The Date, live at save-the-date-rust",
-    "featured": false,
-    "href": "https://save-the-date-rust.vercel.app",
-    "year": 2026,
-    "status": "live",
-    "tags": [
-      "React",
-      "Tailwind CSS",
-      "Framer Motion"
-    ]
   }
 ]
