@@ -1,1 +1,76 @@
-[]
+[
+  {
+    "id": "everest-momo",
+    "title": "Everest Momo",
+    "category": "Restaurant",
+    "group": "Client Work",
+    "description": "Website, owner dashboard and Square self-order kiosk for a Nepali momo restaurant, with kiosk apps for Android and iOS tablets.",
+    "imageUrl": "/auto/everest-momo.jpg",
+    "imageAlt": "Everest Momo — Website, owner dashboard and Square self-order kiosk for a Nepali momo restaurant, with kiosk apps for Android and iOS tablets",
+    "featured": false,
+    "href": "https://everest-momo-two.vercel.app",
+    "year": 2026,
+    "status": "live",
+    "tags": [
+      "Next.js",
+      "MongoDB",
+      "Android",
+      "iOS"
+    ]
+  },
+  {
+    "id": "job-board",
+    "title": "Job Board",
+    "category": "AI Tool",
+    "group": "Public Product",
+    "description": "Finds openings across LinkedIn and company job boards, scores each one against your resume with Claude, and writes a tailored resume and cover letter in one click.",
+    "imageUrl": "/auto/job-board.jpg",
+    "imageAlt": "Job Board — Finds openings across LinkedIn and company job boards, scores each one against your resume with Claude, and writes a tailored resume and cover letter in one click",
+    "featured": false,
+    "href": "https://job-board-teal-iota.vercel.app",
+    "year": 2026,
+    "status": "live",
+    "tags": [
+      "Claude API",
+      "Firebase",
+      "Firecrawl"
+    ]
+  },
+  {
+    "id": "khelau",
+    "title": "Khelau",
+    "category": "Games",
+    "group": "Client Work",
+    "description": "A platform for traditional Nepali games such as Call Break, Marriage, Dhumbal, Ludo and Bagh Chal, played against bots or friends on the web, Android and iOS.",
+    "imageUrl": "/auto/khelau.jpg",
+    "imageAlt": "Khelau — A platform for traditional Nepali games such as Call Break, Marriage, Dhumbal, Ludo and Bagh Chal, played against bots or friends on the web, Android and iOS",
+    "featured": false,
+    "href": "https://khelau.com",
+    "year": 2026,
+    "status": "live",
+    "tags": [
+      "React",
+      "TypeScript",
+      "Android",
+      "iOS"
+    ]
+  },
+  {
+    "id": "princess-nature",
+    "title": "Princess Nature",
+    "category": "Kids Game",
+    "group": "Public Product",
+    "description": "A gentle platform adventure for 5–7-year-olds across nine levels, with Nepali alphabet letters to collect and no enemies or game over.",
+    "imageUrl": "/auto/princess-nature.jpg",
+    "imageAlt": "Princess Nature — A gentle platform adventure for 5–7-year-olds across nine levels, with Nepali alphabet letters to collect and no enemies or game over",
+    "featured": false,
+    "href": "https://princess-nature.vercel.app",
+    "year": 2026,
+    "status": "live",
+    "tags": [
+      "JavaScript",
+      "HTML5 Canvas",
+      "Web Audio"
+    ]
+  }
+]
