@@ -1,0 +1,57 @@
+name: Sync deployed projects
+
+# Rebuilds the Work section from your GitHub repos that have a live
+# Production deployment. When something changes it commits to main, and
+# Vercel redeploys kshitijstudio.com automatically.
+on:
+  schedule:
+    - cron: '17 */3 * * *' # every 3 hours
+  workflow_dispatch: # "Run workflow" button in the Actions tab
+  repository_dispatch: # instant trigger from another repo after it deploys
+    types: [project-deployed]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-projects
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Playwright (for thumbnails of sites without an og:image)
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pw" --no-save --no-audit --no-fund playwright@1
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+          echo "PLAYWRIGHT_PATH=$RUNNER_TEMP/pw/node_modules/playwright/index.mjs" >> "$GITHUB_ENV"
+
+      - name: Sync projects
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Optional: a fine-grained PAT with read access to your repos
+          # (Metadata, Contents, Deployments) so private repos are included.
+          PORTFOLIO_TOKEN: ${{ secrets.PORTFOLIO_TOKEN }}
+          PORTFOLIO_OWNER: ${{ github.repository_owner }}
+          SCREENSHOTS: '1'
+        run: node scripts/sync-projects.mjs
+
+      - name: Commit changes
+        run: |
+          git add src/data/projects.generated.json
+          if [ -d public/auto ]; then git add public/auto; fi
+          if git diff --cached --quiet; then
+            echo "Work section already up to date."
+            exit 0
+          fi
+          git config user.name "portfolio-sync[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(work): sync deployed projects"
+          git push
