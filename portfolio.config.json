@@ -1,12 +1,20 @@
 {
-  "owners": ["kshitijpoudyal", "yalaitsolutions"],
+  "owners": [
+    "kshitijpoudyal",
+    "yalaitsolutions"
+  ],
   "repos": {
     "yalaitsolutions/everest-momo": {
       "title": "Everest Momo",
       "group": "Client Work",
       "category": "Restaurant",
       "description": "Website, owner dashboard and Square self-order kiosk for a Nepali momo restaurant, with kiosk apps for Android and iOS tablets.",
-      "tags": ["Next.js", "MongoDB", "Android", "iOS"],
+      "tags": [
+        "Next.js",
+        "MongoDB",
+        "Android",
+        "iOS"
+      ],
       "href": "https://everest-momo-two.vercel.app",
       "image": "/auto/everest-momo.jpg",
       "year": 2026
@@ -16,7 +24,12 @@
       "group": "Client Work",
       "category": "Games",
       "description": "A platform for traditional Nepali games such as Call Break, Marriage, Dhumbal, Ludo and Bagh Chal, played against bots or friends on the web, Android and iOS.",
-      "tags": ["React", "TypeScript", "Android", "iOS"],
+      "tags": [
+        "React",
+        "TypeScript",
+        "Android",
+        "iOS"
+      ],
       "href": "https://khelau.com",
       "image": "/auto/khelau.jpg",
       "year": 2026
@@ -26,7 +39,11 @@
       "group": "Public Product",
       "category": "Kids Game",
       "description": "A gentle platform adventure for 5–7-year-olds across nine levels, with Nepali alphabet letters to collect and no enemies or game over.",
-      "tags": ["JavaScript", "HTML5 Canvas", "Web Audio"],
+      "tags": [
+        "JavaScript",
+        "HTML5 Canvas",
+        "Web Audio"
+      ],
       "href": "https://games.kshitijstudio.com",
       "image": "/auto/princess-nature.jpg",
       "year": 2026
@@ -36,10 +53,55 @@
       "group": "Public Product",
       "category": "AI Tool",
       "description": "Finds openings across LinkedIn and company job boards, scores each one against your resume with Claude, and writes a tailored resume and cover letter in one click.",
-      "tags": ["Claude API", "Firebase", "Firecrawl"],
+      "tags": [
+        "Claude API",
+        "Firebase",
+        "Firecrawl"
+      ],
       "href": "https://job.kshitijstudio.com",
       "image": "/auto/job-board.jpg",
       "year": 2026
+    },
+    "kshitijpoudyal/expense-tracker": {
+      "title": "Kay Money",
+      "group": "Personal Tool",
+      "category": "Fintech",
+      "description": "A personal finance app that pulls in bank transactions through Plaid and sorts them into spending, recurring bills, budgets and net worth.",
+      "tags": [
+        "React Native",
+        "Expo",
+        "Supabase",
+        "Plaid"
+      ],
+      "href": "https://expense.kshitijstudio.com",
+      "image": "/auto/expense-tracker.jpg"
+    },
+    "kshitijpoudyal/pasal-karobar": {
+      "title": "Pasal Karobar",
+      "group": "Public Product",
+      "category": "Small Business",
+      "description": "A tablet-first app for small cash-based shops in Nepal to record each day's income and expenses in seconds, with staff logins and customer history.",
+      "tags": [
+        "Next.js",
+        "Supabase",
+        "Tailwind CSS",
+        "PWA"
+      ],
+      "href": "https://pasal-karobar.vercel.app",
+      "image": "/auto/pasal-karobar.jpg"
+    },
+    "kshitijpoudyal/save-the-date": {
+      "title": "Save the Date",
+      "group": "Personal Tool",
+      "category": "Event Site",
+      "description": "A save-the-date site for my wedding, with a countdown, event and venue details, and a photo gallery.",
+      "tags": [
+        "React",
+        "Tailwind CSS",
+        "Framer Motion"
+      ],
+      "href": "https://save-the-date-rust.vercel.app",
+      "image": "/auto/save-the-date.jpg"
     }
   }
 }

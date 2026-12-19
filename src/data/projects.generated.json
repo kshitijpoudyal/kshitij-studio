@@ -1,50 +1,132 @@
 [
   {
+    "id": "everest-momo",
+    "category": "Restaurant",
+    "group": "Client Work",
+    "imageUrl": "/auto/everest-momo.jpg",
+    "imageAlt": "Everest Momo — Website, owner dashboard and Square self-order kiosk for a Nepali momo restaurant, with kiosk apps for Android and iOS tablets",
+    "featured": false,
+    "year": 2026,
+    "status": "live",
+    "tags": [
+      "Next.js",
+      "MongoDB",
+      "Android",
+      "iOS"
+    ],
+    "title": "Everest Momo",
+    "description": "Website, owner dashboard and Square self-order kiosk for a Nepali momo restaurant, with kiosk apps for Android and iOS tablets.",
+    "href": "https://everest-momo-two.vercel.app"
+  },
+  {
     "id": "expense-tracker",
-    "title": "Expense Tracker",
-    "category": "Web App",
+    "title": "Kay Money",
+    "category": "Fintech",
     "group": "Personal Tool",
-    "description": "app to track my personal finance",
-    "imageUrl": "/auto/expense-tracker.png",
+    "description": "A personal finance app that pulls in bank transactions through Plaid and sorts them into spending, recurring bills, budgets and net worth.",
+    "imageUrl": "/auto/expense-tracker.jpg",
     "imageAlt": "Expense Tracker — app to track my personal finance",
     "featured": false,
     "href": "https://expense.kshitijstudio.com",
     "year": 2026,
     "status": "live",
     "tags": [
-      "TypeScript"
+      "React Native",
+      "Expo",
+      "Supabase",
+      "Plaid"
     ]
+  },
+  {
+    "id": "job-board",
+    "category": "AI Tool",
+    "group": "Public Product",
+    "imageUrl": "/auto/job-board.jpg",
+    "imageAlt": "Job Board — Finds openings across LinkedIn and company job boards, scores each one against your resume with Claude, and writes a tailored resume and cover letter in one click",
+    "featured": false,
+    "year": 2026,
+    "status": "live",
+    "tags": [
+      "Claude API",
+      "Firebase",
+      "Firecrawl"
+    ],
+    "title": "Job Board",
+    "description": "Finds openings across LinkedIn and company job boards, scores each one against your resume with Claude, and writes a tailored resume and cover letter in one click.",
+    "href": "https://job.kshitijstudio.com"
+  },
+  {
+    "id": "khelau",
+    "category": "Games",
+    "group": "Client Work",
+    "imageUrl": "/auto/khelau.jpg",
+    "imageAlt": "Khelau — A platform for traditional Nepali games such as Call Break, Marriage, Dhumbal, Ludo and Bagh Chal, played against bots or friends on the web, Android and iOS",
+    "featured": false,
+    "year": 2026,
+    "status": "live",
+    "tags": [
+      "React",
+      "TypeScript",
+      "Android",
+      "iOS"
+    ],
+    "title": "Khelau",
+    "description": "A platform for traditional Nepali games such as Call Break, Marriage, Dhumbal, Ludo and Bagh Chal, played against bots or friends on the web, Android and iOS.",
+    "href": "https://khelau.com"
   },
   {
     "id": "pasal-karobar",
     "title": "Pasal Karobar",
-    "category": "Web App",
-    "group": "Personal Tool",
-    "description": "Pasal Karobar — tablet-first business ledger.",
-    "imageUrl": "/auto/pasal-karobar.png",
+    "category": "Small Business",
+    "group": "Public Product",
+    "description": "A tablet-first app for small cash-based shops in Nepal to record each day's income and expenses in seconds, with staff logins and customer history.",
+    "imageUrl": "/auto/pasal-karobar.jpg",
     "imageAlt": "Pasal Karobar — Pasal Karobar — tablet-first business ledger",
     "featured": false,
     "href": "https://pasal-karobar.vercel.app",
     "year": 2026,
     "status": "live",
     "tags": [
-      "TypeScript"
+      "Next.js",
+      "Supabase",
+      "Tailwind CSS",
+      "PWA"
     ]
   },
   {
+    "id": "princess-nature",
+    "category": "Kids Game",
+    "group": "Public Product",
+    "imageUrl": "/auto/princess-nature.jpg",
+    "imageAlt": "Princess Nature — A gentle platform adventure for 5–7-year-olds across nine levels, with Nepali alphabet letters to collect and no enemies or game over",
+    "featured": false,
+    "year": 2026,
+    "status": "live",
+    "tags": [
+      "JavaScript",
+      "HTML5 Canvas",
+      "Web Audio"
+    ],
+    "title": "Princess Nature",
+    "description": "A gentle platform adventure for 5–7-year-olds across nine levels, with Nepali alphabet letters to collect and no enemies or game over.",
+    "href": "https://games.kshitijstudio.com"
+  },
+  {
     "id": "save-the-date",
-    "title": "Save The Date",
-    "category": "Web App",
+    "title": "Save the Date",
+    "category": "Event Site",
     "group": "Personal Tool",
-    "description": "Save The Date, live at save-the-date-rust.vercel.app.",
-    "imageUrl": "/auto/save-the-date.png",
+    "description": "A save-the-date site for my wedding, with a countdown, event and venue details, and a photo gallery.",
+    "imageUrl": "/auto/save-the-date.jpg",
     "imageAlt": "Save The Date — Save The Date, live at save-the-date-rust",
     "featured": false,
     "href": "https://save-the-date-rust.vercel.app",
     "year": 2026,
     "status": "live",
     "tags": [
-      "JavaScript"
+      "React",
+      "Tailwind CSS",
+      "Framer Motion"
     ]
   }
 ]

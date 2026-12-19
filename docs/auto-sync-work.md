@@ -43,7 +43,7 @@ For full control, add a `portfolio.json` at the project's repo root. Every field
 }
 ```
 
-**Thumbnails:** the card uses `image` from `portfolio.json` if you set one, otherwise the site's `og:image`. If neither exists, the workflow takes a 1280×720 screenshot of the live site once and saves it to `public/auto/<id>.png`. To refresh a screenshot, delete that file.
+**Thumbnails:** the card uses `image` from `portfolio.json` if you set one, otherwise the site's `og:image`. If neither exists, the workflow takes a 1280×720 screenshot of the live site once and saves it to `public/auto/<id>.jpg`. To refresh a screenshot, delete that file.
 
 ## Optional setup
 

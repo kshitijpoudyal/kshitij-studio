@@ -170,7 +170,7 @@ async function screenshot(url, file) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 720 } })
     await page.goto(url, { waitUntil: 'networkidle', timeout: 30000 })
     await page.waitForTimeout(1500)
-    await page.screenshot({ path: file, type: 'png' })
+    await page.screenshot({ path: file, type: 'jpeg', quality: 80 })
     return true
   } catch (e) {
     console.warn(`  ! screenshot failed for ${url}: ${e.message}`)
@@ -180,6 +180,7 @@ async function screenshot(url, file) {
   }
 }
 
+let MANUAL = { ids: new Set(), hosts: new Set() }
 const exists = (p) => access(p).then(() => true, () => false)
 
 // ── Mapping ───────────────────────────────────────────────────────────────────
@@ -223,6 +224,8 @@ async function buildEntry(repo, deployment, manifest) {
   }
 
   const id = manifest.id || repo.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+  // Already on the site by hand: stop here, before any screenshot is taken
+  if (MANUAL.ids.has(id) || MANUAL.hosts.has(hostOf(href))) return { duplicate: true }
   const title = manifest.title || humanize(repo.name)
   const description =
     manifest.description || repo.description || meta(page.html, 'og:description') ||
@@ -240,7 +243,7 @@ async function buildEntry(repo, deployment, manifest) {
 
   // Image: manifest → existing auto thumbnail → og:image → screenshot → placeholder
   let imageUrl = manifest.image || null
-  const thumbFile = path.join(THUMB_DIR, `${id}.png`)
+  const thumbFile = path.join(THUMB_DIR, `${id}.jpg`)
   if (!imageUrl) {
     for (const ext of ['png', 'jpg', 'webp']) {
       if (await exists(path.join(THUMB_DIR, `${id}.${ext}`))) { imageUrl = `/auto/${id}.${ext}`; break }
@@ -252,7 +255,7 @@ async function buildEntry(repo, deployment, manifest) {
   }
   if (!imageUrl && SCREENSHOTS && !DRY_RUN) {
     await mkdir(THUMB_DIR, { recursive: true })
-    if (await screenshot(href, thumbFile)) imageUrl = `/auto/${id}.png`
+    if (await screenshot(href, thumbFile)) imageUrl = `/auto/${id}.jpg`
   }
 
   return {
@@ -277,7 +280,8 @@ async function buildEntry(repo, deployment, manifest) {
 async function main() {
   const config = await loadConfig()
   console.log(`Syncing deployed projects for ${config.owners.join(', ')}${PAT ? ' (incl. private repos)' : ' (public repos)'}`)
-  const { ids: manualIds, hosts: manualHosts } = await manualKeys()
+  MANUAL = await manualKeys()
+  const { ids: manualIds, hosts: manualHosts } = MANUAL
   const previous = JSON.parse(await readFile(OUT_JSON, 'utf8').catch(() => '[]'))
   const pinned = new Map(Object.entries(config.repos).map(([k, v]) => [k.toLowerCase(), v]))
 
@@ -340,6 +344,10 @@ async function main() {
           ...fromConfig, _sortKey: '',
         }
       }
+    }
+    if (entry?.duplicate) {
+      console.log(`  - already listed by hand in projects.ts, skipping`)
+      continue
     }
     if (!entry) continue
     if (manualIds.has(entry.id) || manualHosts.has(hostOf(entry.href))) {
