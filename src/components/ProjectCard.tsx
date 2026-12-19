@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import type { Project, ProjectGroup } from '../types'
 
@@ -49,7 +50,9 @@ function PlaceholderIcon({ category, iconClass }: { category: string; iconClass:
 }
 
 export default function ProjectCard({ project }: Props) {
-  const colors = groupColors[project.group]
+  const colors = groupColors[project.group] ?? groupColors['Personal Tool']
+  // Fall back to the placeholder if an image (e.g. a remote og:image) fails to load
+  const [imageFailed, setImageFailed] = useState(false)
   const linkProps = project.href
     ? { href: project.href }
     : { href: '#', 'aria-disabled': true }
@@ -58,15 +61,16 @@ export default function ProjectCard({ project }: Props) {
     <motion.article
       whileHover={{ y: -4 }}
       transition={{ type: 'spring', stiffness: 300, damping: 28 }}
-      className="group bg-surface-container-lowest rounded-2xl border border-outline-variant/20 overflow-hidden hover:shadow-[0_20px_60px_rgba(0,0,0,0.07)] transition-shadow duration-500 flex flex-col h-full"
+      className="group bg-surface-container-lowest rounded-2xl border border-outline-variant/20 overflow-hidden hover:shadow-[0_20px_60px_rgba(0,0,0,0.07)] transition-shadow duration-500 flex flex-col w-full h-full"
     >
       {/* Image / placeholder */}
       <div className="aspect-video overflow-hidden flex items-center justify-center shrink-0">
-        {project.imageUrl ? (
+        {project.imageUrl && !imageFailed ? (
           <img
             src={project.imageUrl}
             alt={project.imageAlt}
             loading="lazy"
+            onError={() => setImageFailed(true)}
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
           />
         ) : (

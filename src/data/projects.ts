@@ -1,6 +1,11 @@
 import type { Project } from '../types'
+import generated from './projects.generated.json'
 
-export const projects: Project[] = [
+/**
+ * Hand-curated projects. These always win: if an auto-synced project has the
+ * same id or the same domain, the entry here is used instead.
+ */
+const manualProjects: Project[] = [
   {
     id: 'recipe-page',
     title: 'Recipe Page',
@@ -93,3 +98,23 @@ export const projects: Project[] = [
   tags: ['React', 'Tailwind CSS', 'Booking Flow'],
 },
 ]
+
+/**
+ * Projects picked up automatically from Production deployments on GitHub
+ * (written by scripts/sync-projects.mjs via the "Sync deployed projects" workflow).
+ * Newest deployments come first, followed by the hand-curated list.
+ */
+const hostOf = (href: string | null) => {
+  try {
+    return href ? new URL(href).hostname.replace(/^www\./, '') : null
+  } catch {
+    return null
+  }
+}
+const manualIds = new Set(manualProjects.map((p) => p.id))
+const manualHosts = new Set(manualProjects.map((p) => hostOf(p.href)).filter(Boolean))
+const autoProjects = (generated as unknown as Project[]).filter(
+  (p) => !manualIds.has(p.id) && !manualHosts.has(hostOf(p.href)),
+)
+
+export const projects: Project[] = [...autoProjects, ...manualProjects]
