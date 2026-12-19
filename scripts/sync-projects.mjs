@@ -318,19 +318,26 @@ async function main() {
       // Can't read the repo or reach the site right now: keep the last good card
       const id = merged.id || repo.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
       const prev = previous.find((p) => p.id === id)
+      // Card fields set in portfolio.config.json always apply, even over a saved card
+      const fromConfig = Object.fromEntries(
+        Object.entries({
+          title: merged.title, category: merged.category,
+          group: VALID_GROUPS.has(merged.group) ? merged.group : undefined,
+          description: merged.description, imageUrl: merged.image, imageAlt: merged.imageAlt,
+          featured: merged.featured, href: merged.href, year: merged.year,
+          status: merged.status, tags: merged.tags,
+        }).filter(([, v]) => v !== undefined),
+      )
       if (prev) {
         console.log(`  - not reachable, keeping the previous card`)
-        entry = { ...prev, _sortKey: repo.pushed_at || '' }
+        entry = { ...prev, ...fromConfig, _sortKey: repo.pushed_at || '' }
       } else if (merged.title && merged.href && merged.description) {
         console.log(`  - not reachable, building the card from portfolio.config.json`)
         entry = {
-          id, title: merged.title, category: merged.category || 'Web App',
-          group: VALID_GROUPS.has(merged.group) ? merged.group : 'Personal Tool',
-          description: merged.description, imageUrl: merged.image || null,
-          imageAlt: merged.imageAlt || `${merged.title} — ${merged.description.split('.')[0]}`,
-          featured: !!merged.featured, href: merged.href,
-          year: merged.year || new Date().getFullYear(), status: merged.status || 'live',
-          tags: merged.tags || [], _sortKey: '',
+          id, category: 'Web App', group: 'Personal Tool', imageUrl: null,
+          imageAlt: `${merged.title} — ${merged.description.split('.')[0]}`,
+          featured: false, year: new Date().getFullYear(), status: 'live', tags: [],
+          ...fromConfig, _sortKey: '',
         }
       }
     }
