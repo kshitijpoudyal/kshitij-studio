@@ -1,23 +1,5 @@
 [
   {
-    "id": "princess-nature",
-    "title": "Princess Nature",
-    "category": "Kids Game",
-    "group": "Public Product",
-    "description": "A gentle platform adventure for 5–7-year-olds across nine levels, with Nepali alphabet letters to collect and no enemies or game over.",
-    "imageUrl": "/auto/princess-nature.jpg",
-    "imageAlt": "Princess Nature — A gentle platform adventure for 5–7-year-olds across nine levels, with Nepali alphabet letters to collect and no enemies or game over",
-    "featured": false,
-    "href": "https://games.kshitijstudio.com",
-    "year": 2026,
-    "status": "live",
-    "tags": [
-      "JavaScript",
-      "HTML5 Canvas",
-      "Web Audio"
-    ]
-  },
-  {
     "id": "job-board",
     "title": "Job Board",
     "category": "AI Tool",
@@ -33,6 +15,24 @@
       "Claude API",
       "Firebase",
       "Firecrawl"
+    ]
+  },
+  {
+    "id": "princess-nature",
+    "title": "Princess Nature",
+    "category": "Kids Game",
+    "group": "Public Product",
+    "description": "A gentle platform adventure for 5–7-year-olds across nine levels, with Nepali alphabet letters to collect and no enemies or game over.",
+    "imageUrl": "/auto/princess-nature.jpg",
+    "imageAlt": "Princess Nature — A gentle platform adventure for 5–7-year-olds across nine levels, with Nepali alphabet letters to collect and no enemies or game over",
+    "featured": false,
+    "href": "https://games.kshitijstudio.com",
+    "year": 2026,
+    "status": "live",
+    "tags": [
+      "JavaScript",
+      "HTML5 Canvas",
+      "Web Audio"
     ]
   },
   {
