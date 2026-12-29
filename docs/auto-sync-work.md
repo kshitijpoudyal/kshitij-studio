@@ -1,5 +1,7 @@
 # Auto-updating the Work section
 
+> **The new site no longer reads this job's output.** It shows `src/data/work.json`, which the control center's Publish button writes. The job still runs and still updates `projects.generated.json`, but nothing displays that file. It can be switched off once the control center is live.
+
 The **Sync deployed projects** workflow (`.github/workflows/sync-projects.yml`) runs every 3 hours, and you can also start it by hand from the Actions tab. It:
 
 1. Lists your GitHub repos and keeps the ones with a successful **Production** deployment. Vercel records one on GitHub every time it deploys to production.
