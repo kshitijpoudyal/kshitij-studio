@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import Film from '../components/Film'
 import FilterBar from '../components/FilterBar'
 import ProjectLink from '../components/ProjectLink'
 import Shot from '../components/Shot'
@@ -80,7 +81,7 @@ export function Project() {
       <div className="top project"><div className="wrap"><h1>{p.title}</h1></div><Sun /></div>
       <div className="on-land body">
         <div className="wrap narrow">
-          <Shot project={p} eager style={{ viewTransitionName: 'shot' }} />
+          <Film key={p.id} project={p} style={{ viewTransitionName: 'shot' }} />
           <div className="info">
             <div>
               <p className="lead">{p.summary}</p>
