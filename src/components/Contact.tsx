@@ -27,7 +27,7 @@ export default function Contact({ page }: { page?: boolean }) {
   )
 }
 
-function CopyButton() {
+export function CopyButton() {
   const [note, setNote] = useState('')
   const timer = useRef(0)
   useEffect(() => () => clearTimeout(timer.current), [])
