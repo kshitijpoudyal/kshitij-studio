@@ -1,0 +1,303 @@
+{
+  "version": 1,
+  "publishedAt": "2026-12-29T14:15:00.000Z",
+  "projects": [
+    {
+      "id": "khelau",
+      "title": "Khelau",
+      "summary": "A platform for traditional Nepali games such as Call Break, Marriage, Dhumbal, Ludo and Bagh Chal, played against bots or friends on the web, Android and iOS.",
+      "description": null,
+      "group": "Client Work",
+      "category": "Games",
+      "href": "https://khelau.com",
+      "image": {
+        "src": "/work/khelau.webp",
+        "alt": "Screenshot of Khelau",
+        "width": 1200,
+        "height": 630
+      },
+      "accent": "#14694a",
+      "tags": [
+        "React",
+        "TypeScript",
+        "Android",
+        "iOS"
+      ],
+      "year": 2026,
+      "featured": true
+    },
+    {
+      "id": "peak-paw-chew",
+      "title": "PeakPawChew",
+      "summary": "An online shop for a premium dog chew brand, with a product catalog, cart and checkout.",
+      "description": null,
+      "group": "Client Work",
+      "category": "Online shop",
+      "href": "https://peakpawschew.com",
+      "image": {
+        "src": "/work/peak-paw-chew.webp",
+        "alt": "Screenshot of PeakPawChew",
+        "width": 1600,
+        "height": 980
+      },
+      "accent": "#ec9a3c",
+      "tags": [
+        "React",
+        "Tailwind CSS",
+        "Stripe Integration"
+      ],
+      "year": 2024,
+      "featured": true
+    },
+    {
+      "id": "job-board",
+      "title": "Job Board",
+      "summary": "Finds openings across LinkedIn and company job boards, scores each one against your resume with Claude, and writes a tailored resume and cover letter in one click.",
+      "description": null,
+      "group": "Public Product",
+      "category": "AI tool",
+      "href": "https://job.kshitijstudio.com",
+      "image": {
+        "src": "/work/job-board.webp",
+        "alt": "Screenshot of Job Board",
+        "width": 1280,
+        "height": 720
+      },
+      "accent": "#2f6df6",
+      "tags": [
+        "Claude API",
+        "Firebase",
+        "Firecrawl"
+      ],
+      "year": 2026,
+      "featured": false
+    },
+    {
+      "id": "recipe-page",
+      "title": "Recipe Page",
+      "summary": "Add recipes and build a weekly meal schedule. Made for home cooks who want an organized way to plan their week.",
+      "description": null,
+      "group": "Public Product",
+      "category": "Web app",
+      "href": "https://recipe.kshitijstudio.com",
+      "image": {
+        "src": "/work/recipe-page.webp",
+        "alt": "Screenshot of Recipe Page",
+        "width": 1586,
+        "height": 992
+      },
+      "accent": "#7f9a55",
+      "tags": [
+        "React",
+        "Tailwind CSS",
+        "Firebase"
+      ],
+      "year": 2024,
+      "featured": false
+    },
+    {
+      "id": "everest-momo",
+      "title": "Everest Momo",
+      "summary": "Website, owner dashboard and Square self-order kiosk for a Nepali momo restaurant, with kiosk apps for Android and iOS tablets.",
+      "description": null,
+      "group": "Client Work",
+      "category": "Restaurant",
+      "href": "https://everest-momo-two.vercel.app",
+      "image": {
+        "src": "/work/everest-momo.webp",
+        "alt": "Screenshot of Everest Momo",
+        "width": 1280,
+        "height": 720
+      },
+      "accent": "#c9a227",
+      "tags": [
+        "Next.js",
+        "MongoDB",
+        "Android",
+        "iOS"
+      ],
+      "year": 2026,
+      "featured": true
+    },
+    {
+      "id": "hustle-books",
+      "title": "Hustle Books",
+      "summary": "Track expenses, taxes and income across several side hustles. Made for freelancers and creators.",
+      "description": null,
+      "group": "Public Product",
+      "category": "Money",
+      "href": "https://hustlebooks.kshitijstudio.com",
+      "image": {
+        "src": "/work/hustle-books.webp",
+        "alt": "Screenshot of Hustle Books",
+        "width": 1568,
+        "height": 1003
+      },
+      "accent": "#7fb0ee",
+      "tags": [
+        "React",
+        "Tailwind CSS",
+        "Supabase"
+      ],
+      "year": 2024,
+      "featured": false
+    },
+    {
+      "id": "new-special-eyebrows-beauty",
+      "title": "New Special Eyebrows & Beauty",
+      "summary": "A website for a threading and skincare studio, showing services and prices, with online booking.",
+      "description": null,
+      "group": "Client Work",
+      "category": "Beauty salon",
+      "href": "https://newspecialeyebrows.com",
+      "image": {
+        "src": "/work/new-special-eyebrows-beauty.webp",
+        "alt": "Screenshot of New Special Eyebrows & Beauty",
+        "width": 1600,
+        "height": 962
+      },
+      "accent": "#a83a5b",
+      "tags": [
+        "React",
+        "Tailwind CSS",
+        "Booking Flow"
+      ],
+      "year": 2025,
+      "featured": true
+    },
+    {
+      "id": "princess-nature",
+      "title": "Princess Nature",
+      "summary": "A gentle platform adventure for 5 to 7 year olds across nine levels, with Nepali alphabet letters to collect and no enemies or game over.",
+      "description": null,
+      "group": "Public Product",
+      "category": "Kids game",
+      "href": "https://games.kshitijstudio.com",
+      "image": {
+        "src": "/work/princess-nature.webp",
+        "alt": "Screenshot of Princess Nature",
+        "width": 1280,
+        "height": 720
+      },
+      "accent": "#ef7fb3",
+      "tags": [
+        "JavaScript",
+        "HTML5 Canvas",
+        "Web Audio"
+      ],
+      "year": 2026,
+      "featured": false
+    },
+    {
+      "id": "expense-tracker",
+      "title": "Kay Money",
+      "summary": "A personal finance app that pulls in bank transactions through Plaid and sorts them into spending, recurring bills, budgets and net worth.",
+      "description": null,
+      "group": "Personal Tool",
+      "category": "Money",
+      "href": "https://expense.kshitijstudio.com",
+      "image": {
+        "src": "/work/expense-tracker.webp",
+        "alt": "Screenshot of Kay Money",
+        "width": 1280,
+        "height": 720
+      },
+      "accent": "#b8304f",
+      "tags": [
+        "React Native",
+        "Expo",
+        "Supabase",
+        "Plaid"
+      ],
+      "year": 2026,
+      "featured": false
+    },
+    {
+      "id": "pasal-karobar",
+      "title": "Pasal Karobar",
+      "summary": "A tablet-first app for small cash-based shops in Nepal to record each day's income and expenses in seconds, with staff logins and customer history.",
+      "description": null,
+      "group": "Public Product",
+      "category": "Small business",
+      "href": "https://pasal-karobar.vercel.app",
+      "image": {
+        "src": "/work/pasal-karobar.webp",
+        "alt": "Screenshot of Pasal Karobar",
+        "width": 1280,
+        "height": 720
+      },
+      "accent": "#1c3f73",
+      "tags": [
+        "Next.js",
+        "Supabase",
+        "Tailwind CSS",
+        "PWA"
+      ],
+      "year": 2026,
+      "featured": false
+    },
+    {
+      "id": "save-the-date",
+      "title": "Save the Date",
+      "summary": "A save-the-date site for my wedding, with a countdown, event and venue details, and a photo gallery.",
+      "description": null,
+      "group": "Personal Tool",
+      "category": "Event site",
+      "href": "https://save-the-date-rust.vercel.app",
+      "image": {
+        "src": "/work/save-the-date.webp",
+        "alt": "Screenshot of Save the Date",
+        "width": 1280,
+        "height": 720
+      },
+      "accent": "#5d7a4a",
+      "tags": [
+        "React",
+        "Tailwind CSS",
+        "Framer Motion"
+      ],
+      "year": 2026,
+      "featured": false
+    },
+    {
+      "id": "wedding-budget-planner",
+      "title": "Wedding Budget Planner",
+      "summary": "Plan and manage a wedding budget, and see how much of each part is spent as you go.",
+      "description": null,
+      "group": "Personal Tool",
+      "category": "Planning",
+      "href": "https://weddingbudget.kshitijstudio.com",
+      "image": null,
+      "accent": "#8d6bb8",
+      "tags": [
+        "React",
+        "Tailwind CSS",
+        "Firebase"
+      ],
+      "year": 2023,
+      "featured": false
+    },
+    {
+      "id": "review-club",
+      "title": "Review Club",
+      "summary": "Track products to review, reviews still to write, and refunds on the way.",
+      "description": null,
+      "group": "Personal Tool",
+      "category": "Tracking",
+      "href": "https://reviewclub.kshitijstudio.com",
+      "image": {
+        "src": "/work/review-club.webp",
+        "alt": "Screenshot of Review Club",
+        "width": 1600,
+        "height": 939
+      },
+      "accent": "#22395e",
+      "tags": [
+        "React",
+        "Tailwind CSS"
+      ],
+      "year": 2023,
+      "featured": false
+    }
+  ]
+}
