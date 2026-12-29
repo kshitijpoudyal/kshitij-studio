@@ -124,6 +124,16 @@ header a:is(:hover, [aria-current])::after { transform: none; transform-origin: 
 .top.project .sun { bottom: clamp(74px, 13vw, 190px); }
 .top.project + .body { padding-top: 0; }
 .top.project + .body .shot { position: relative; z-index: 2; margin-top: clamp(-210px, -14vw, -84px); }
+.film { position: relative; aspect-ratio: 16 / 9; }
+.film video, .film img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.play { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; }
+.play > * { grid-area: 1 / 1; }
+.play span { display: grid; place-items: center; place-self: end start; margin: clamp(12px, 2.2vw, 26px); width: clamp(48px, 6vw, 76px); aspect-ratio: 1; border-radius: 50%; background: var(--sun); color: #15263f; transition: transform 0.6s var(--soft); }
+.play svg { width: 46%; }
+.play:hover span { transform: scale(1.08); }
+.play:active span { transform: scale(0.92); transition-duration: 0.15s; }
+.play:focus-visible { outline-offset: -8px; border-radius: inherit; }
+.filters.films { margin: 16px 0 0; }
 .info { display: grid; grid-template-columns: 1.6fr 1fr; gap: 28px clamp(28px, 6vw, 90px); margin-top: 36px; }
 .info p + p { margin-top: 16px; max-width: 65ch; }
 dl > div { padding-bottom: 14px; }

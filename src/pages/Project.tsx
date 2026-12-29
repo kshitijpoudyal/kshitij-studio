@@ -1,8 +1,8 @@
 import type { CSSProperties } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import AppIcon from '../components/AppIcon'
+import Film from '../components/Film'
 import { useArrival } from '../components/ProjectLink'
-import Shot from '../components/Shot'
 import { accentOf, findProject, madeFor, projects } from '../data/work'
 import { usePageMeta } from '../lib/usePageMeta'
 import NotFound from './NotFound'
@@ -18,7 +18,7 @@ export default function Project() {
     <article className="project" style={{ '--accent': accentOf(p), viewTransitionName: arrival === 'project' ? 'project' : undefined } as CSSProperties}>
       <div className="wrap">
         <div className="title"><AppIcon project={p} /><h1>{p.title}</h1></div>
-        <Shot project={p} eager style={arrival === 'shot' ? { viewTransitionName: 'shot' } : undefined} />
+        <Film key={p.id} project={p} style={arrival === 'shot' ? { viewTransitionName: 'shot' } : undefined} />
         <div className="info">
           <div>
             <p className="lead">{p.summary}</p>
