@@ -9,8 +9,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/anek-latin": "^6.0.1",
-    "@fontsource/anek-devanagari": "^6.0.0",
     "@fontsource/varela-round": "^6.0.1",
     "framer-motion": "^11.2.12",
     "react": "^18.3.1",
@@ -18,7 +16,6 @@
     "react-router-dom": "^6.23.1"
   },
   "devDependencies": {
-    "@types/node": "^22.20.8",
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react": "^4.3.1",
