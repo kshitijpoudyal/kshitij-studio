@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { useEffect, useRef, type MouseEvent } from 'react'
 import { Link, Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
+import { count } from '../lib/count'
 import { spring } from '../lib/motion'
 import Contact from './Contact'
 
@@ -24,6 +25,8 @@ export default function Layout() {
     e.preventDefault()
     target.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' })
   }
+
+  useEffect(() => count('page', pathname), [pathname])
 
   // After moving to another page, start keyboard and screen reader users at its top
   useEffect(() => {

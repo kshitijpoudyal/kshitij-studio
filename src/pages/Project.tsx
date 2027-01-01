@@ -4,6 +4,7 @@ import AppIcon from '../components/AppIcon'
 import Film from '../components/Film'
 import { useArrival } from '../components/ProjectLink'
 import { accentOf, findProject, madeFor, projects } from '../data/work'
+import { count } from '../lib/count'
 import { usePageMeta } from '../lib/usePageMeta'
 import NotFound from './NotFound'
 
@@ -31,7 +32,7 @@ export default function Project() {
           </dl>
         </div>
         <div className="actions">
-          {p.href && <a className="btn" href={p.href} target="_blank" rel="noopener noreferrer">Visit the site</a>}
+          {p.href && <a className="btn" href={p.href} target="_blank" rel="noopener noreferrer" onClick={() => count('action', `Visited ${p.title}`)}>Visit the site</a>}
           <Link className="btn quiet" to="/work" viewTransition>All work</Link>
           {next !== p && <Link className="next" to={`/work/${next.id}`} viewTransition><AppIcon project={next} /><span><small>Next</small>{next.title}</span></Link>}
         </div>
