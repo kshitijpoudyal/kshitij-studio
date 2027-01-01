@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "publishedAt": "2026-12-29T14:15:00.000Z",
+  "publishedAt": "2027-01-01T14:22:22.893Z",
   "projects": [
     {
       "id": "khelau",
@@ -27,50 +27,28 @@
       "featured": true
     },
     {
-      "id": "peak-paw-chew",
-      "title": "PeakPawChew",
-      "summary": "An online shop for a premium dog chew brand, with a product catalog, cart and checkout.",
+      "id": "everest-momo",
+      "title": "Everest Momo",
+      "summary": "Website, owner dashboard and Square self-order kiosk for a Nepali momo restaurant, with kiosk apps for Android and iOS tablets.",
       "description": null,
       "group": "Client Work",
-      "category": "Online shop",
-      "href": "https://peakpawschew.com",
+      "category": "Restaurant",
+      "href": "https://everest-momo-two.vercel.app",
       "image": {
-        "src": "/work/peak-paw-chew.webp",
-        "alt": "Screenshot of PeakPawChew",
-        "width": 1600,
-        "height": 980
-      },
-      "accent": "#ec9a3c",
-      "tags": [
-        "React",
-        "Tailwind CSS",
-        "Stripe Integration"
-      ],
-      "year": 2024,
-      "featured": true
-    },
-    {
-      "id": "job-board",
-      "title": "Job Board",
-      "summary": "Finds openings across LinkedIn and company job boards, scores each one against your resume with Claude, and writes a tailored resume and cover letter in one click.",
-      "description": null,
-      "group": "Public Product",
-      "category": "AI tool",
-      "href": "https://job.kshitijstudio.com",
-      "image": {
-        "src": "/work/job-board.webp",
-        "alt": "Screenshot of Job Board",
+        "src": "/work/everest-momo.webp",
+        "alt": "Screenshot of Everest Momo",
         "width": 1280,
         "height": 720
       },
-      "accent": "#2f6df6",
+      "accent": "#c9a227",
       "tags": [
-        "Claude API",
-        "Firebase",
-        "Firecrawl"
+        "Next.js",
+        "MongoDB",
+        "Android",
+        "iOS"
       ],
       "year": 2026,
-      "featured": false
+      "featured": true
     },
     {
       "id": "recipe-page",
@@ -96,50 +74,26 @@
       "featured": false
     },
     {
-      "id": "everest-momo",
-      "title": "Everest Momo",
-      "summary": "Website, owner dashboard and Square self-order kiosk for a Nepali momo restaurant, with kiosk apps for Android and iOS tablets.",
+      "id": "job-board",
+      "title": "Job Board",
+      "summary": "Finds openings across LinkedIn and company job boards, scores each one against your resume with Claude, and writes a tailored resume and cover letter in one click.",
       "description": null,
-      "group": "Client Work",
-      "category": "Restaurant",
-      "href": "https://everest-momo-two.vercel.app",
+      "group": "Public Product",
+      "category": "AI tool",
+      "href": "https://job.kshitijstudio.com",
       "image": {
-        "src": "/work/everest-momo.webp",
-        "alt": "Screenshot of Everest Momo",
+        "src": "/work/job-board.webp",
+        "alt": "Screenshot of Job Board",
         "width": 1280,
         "height": 720
       },
-      "accent": "#c9a227",
+      "accent": "#2f6df6",
       "tags": [
-        "Next.js",
-        "MongoDB",
-        "Android",
-        "iOS"
+        "Claude API",
+        "Firebase",
+        "Firecrawl"
       ],
       "year": 2026,
-      "featured": true
-    },
-    {
-      "id": "hustle-books",
-      "title": "Hustle Books",
-      "summary": "Track expenses, taxes and income across several side hustles. Made for freelancers and creators.",
-      "description": null,
-      "group": "Public Product",
-      "category": "Money",
-      "href": "https://hustlebooks.kshitijstudio.com",
-      "image": {
-        "src": "/work/hustle-books.webp",
-        "alt": "Screenshot of Hustle Books",
-        "width": 1568,
-        "height": 1003
-      },
-      "accent": "#7fb0ee",
-      "tags": [
-        "React",
-        "Tailwind CSS",
-        "Supabase"
-      ],
-      "year": 2024,
       "featured": false
     },
     {
@@ -164,6 +118,66 @@
       ],
       "year": 2025,
       "featured": true
+    },
+    {
+      "id": "peak-paw-chew",
+      "title": "PeakPawChew",
+      "summary": "An online shop for a premium dog chew brand, with a product catalog, cart and checkout.",
+      "description": null,
+      "group": "Client Work",
+      "category": "Online shop",
+      "href": "https://peakpawschew.com",
+      "image": {
+        "src": "/work/peak-paw-chew.webp",
+        "alt": "Screenshot of PeakPawChew",
+        "width": 1600,
+        "height": 980
+      },
+      "accent": "#ec9a3c",
+      "tags": [
+        "React",
+        "Tailwind CSS",
+        "Stripe Integration"
+      ],
+      "year": 2024,
+      "featured": true
+    },
+    {
+      "id": "quotes",
+      "title": "Reels",
+      "summary": "Social media reels",
+      "description": null,
+      "group": "Personal Tool",
+      "category": "Web App",
+      "href": "https://quotes.kshitijstudio.com",
+      "image": null,
+      "accent": "#3f8f8a",
+      "tags": [],
+      "year": 2026,
+      "featured": false
+    },
+    {
+      "id": "hustle-books",
+      "title": "Hustle Books",
+      "summary": "Track expenses, taxes and income across several side hustles. Made for freelancers and creators.",
+      "description": null,
+      "group": "Public Product",
+      "category": "Money",
+      "href": "https://hustlebooks.kshitijstudio.com",
+      "image": {
+        "src": "/work/hustle-books.webp",
+        "alt": "Screenshot of Hustle Books",
+        "width": 1568,
+        "height": 1003
+      },
+      "accent": "#7fb0ee",
+      "tags": [
+        "React",
+        "Tailwind CSS",
+        "Supabase"
+      ],
+      "year": 2024,
+      "featured": false
     },
     {
       "id": "princess-nature",
@@ -257,24 +271,6 @@
         "Framer Motion"
       ],
       "year": 2026,
-      "featured": false
-    },
-    {
-      "id": "wedding-budget-planner",
-      "title": "Wedding Budget Planner",
-      "summary": "Plan and manage a wedding budget, and see how much of each part is spent as you go.",
-      "description": null,
-      "group": "Personal Tool",
-      "category": "Planning",
-      "href": "https://weddingbudget.kshitijstudio.com",
-      "image": null,
-      "accent": "#8d6bb8",
-      "tags": [
-        "React",
-        "Tailwind CSS",
-        "Firebase"
-      ],
-      "year": 2023,
       "featured": false
     },
     {
