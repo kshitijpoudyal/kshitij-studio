@@ -4,7 +4,8 @@ import FilterBar from '../components/FilterBar'
 import AppIcon from '../components/AppIcon'
 import ProjectLink from '../components/ProjectLink'
 import Shot from '../components/Shot'
-import { matches, projects, type Filter } from '../data/work'
+import { groupLabel, matches, projects, type Filter } from '../data/work'
+import { count } from '../lib/count'
 import { spring } from '../lib/motion'
 import { usePageMeta } from '../lib/usePageMeta'
 
@@ -14,7 +15,7 @@ export default function Work() {
   return (
     <div className="wrap work">
       <h1>Everything I’ve built</h1>
-      <FilterBar value={filter} onChange={setFilter} />
+      <FilterBar value={filter} onChange={(f) => { setFilter(f); count('action', `Filtered by ${f === 'All' ? f : groupLabel[f]}`) }} />
       <ul className="cards">
         <AnimatePresence mode="popLayout" initial={false}>
           {projects.filter((p) => matches(p, filter)).map((p, i) => (

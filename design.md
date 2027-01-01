@@ -11,3 +11,7 @@ A phone home screen. Yellow ground, white panels, one icon per project. The valu
 ## Adding a project
 
 Projects come from `src/data/work.json`, in display order. To give one its own icon, add a drawing with the project's id to `src/components/AppIcon.tsx`. Without one it shows its first letter on its accent color. `featured` client projects appear in "Made for clients" on the home page.
+
+## Counting visits
+
+`src/lib/count.ts` sends page views and a few named actions to the private admin. It uses no cookies, and it stays off on preview addresses and for visitors who ask not to be tracked. To count a new action, call `count('action', 'What they did')`. Never include anything a visitor typed.
